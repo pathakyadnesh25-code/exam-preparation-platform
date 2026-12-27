@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
       if (answer === null || answer === "") unanswered++;
       else {
         const expected = keyMap.get(qid);
-        isCorrect = expected !== undefined && JSON.stringify(answer) === JSON.stringify(expected);
+        isCorrect = expected !== undefined && sameAnswer(answer, expected);
         if (isCorrect) { awarded = Number(q.marks || 0); correct++; }
         else { awarded = -Number(q.negative_marks || 0); incorrect++; }
       }
@@ -63,3 +63,15 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({ error: error instanceof Error ? error.message : "Submission failed." }), { status: 400, headers: { ...cors, "Content-Type": "application/json" } });
   }
 });
+function sameAnswer(a: unknown, b: unknown): boolean {
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const left = a.map(String).sort().join("|");
+    const right = b.map(String).sort().join("|");
+    return left === right;
+  }
+  if (typeof a === "number" || typeof b === "number") {
+    const na = Number(a), nb = Number(b);
+    return Number.isFinite(na) && Number.isFinite(nb) && Math.abs(na - nb) <= 0.0001;
+  }
+  return String(a) === String(b);
+}
