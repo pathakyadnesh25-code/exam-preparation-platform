@@ -1,0 +1,2 @@
+[functions.submit-test]
+verify_jwt = true
