@@ -13,6 +13,6 @@ async function run(){out.innerHTML='<div class="empty-state">Searching…</div>'
  out.innerHTML=data?.length?data.map(x=>'<article class="question-card"><span class="pill">'+esc([x.source_name||x.source_year||"Question",x.source_session,x.source_shift].filter(Boolean).join(" · "))+'</span><p>'+esc(x.question_text)+'</p><small class="app-subtitle">'+esc(x.difficulty||"Unrated")+' · '+esc(x.marks??4)+' marks</small></article>').join(""):'<div class="empty-state">No verified published questions match this examination yet. Its PYQ content can be imported after the platform setup is complete.</div>';
  status.textContent="Showing "+(data?.length||0)+" verified question(s).";
 }catch(e){out.innerHTML='<div class="empty-state">Unable to load questions. '+esc(e.message)+'</div>';status.textContent="";}}
-search.addEventListener("click",run);
+const type=params.get("type");if(type==="practice"||type==="pyq")document.querySelector("#kind").value=type;search.addEventListener("click",run);if(chapterId)run();
 if(examSlug){db.from("exams").select("name").eq("slug",examSlug).maybeSingle().then(({data})=>{const h=document.querySelector("#pyqHeading");if(h&&data)h.textContent=data.name+" — Previous-year questions";});}
 })();
