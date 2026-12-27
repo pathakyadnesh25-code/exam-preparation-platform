@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b16"><title>Chapter learning content manager | Exam Prep</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/admin.css"><link rel="stylesheet" href="css/premium.css"><link rel="stylesheet" href="css/chapter-content-manager.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="admin.html"><span class="brand-mark">E<span>.</span></span><span class="brand-copy"><strong>EXAM PREP</strong><small>Content studio</small></span></a>
+<nav class="main-nav"><a class="nav-link" href="admin.html">Syllabus</a><a class="nav-link" href="content-import.html">Bulk import</a><a class="nav-link" href="answer-import.html">Answer keys</a><a class="nav-link" href="dashboard.html">Dashboard</a></nav>
+<button class="button button-small button-quiet" id="managerLogout">Log out</button>
+</header>
+<main class="app-shell">
+<div class="eyebrow">ADMINISTRATION · CHAPTER CONTENT</div>
+<h1 class="app-title">Chapter learning content manager.</h1>
+<p class="app-subtitle">Create and maintain notes, concept explanations, solved examples and video lessons. New records stay unpublished until you choose to publish them.</p>
+<section class="app-panel ccm-warning"><b>Publishing rule</b><p>Only published content is visible to students. Check accuracy, formatting and video links before publishing. This manager requires your signed-in content-manager account and migration 007.</p></section>
+<section class="app-panel ccm-selectors">
+<div class="app-grid three">
+<label>Examination<select id="ccmExam" class="app-filter"><option value="">Loading examinations…</option></select></label>
+<label>Subject<select id="ccmSubject" class="app-filter" disabled><option value="">Choose examination first</option></select></label>
+<label>Chapter<select id="ccmChapter" class="app-filter" disabled><option value="">Choose subject first</option></select></label>
+</div>
+<div id="ccmContextStatus" class="app-status" aria-live="polite">Choose an examination, subject and chapter.</div>
+</section>
+<section class="app-panel ccm-workspace">
+<div class="ccm-tabs" role="tablist" aria-label="Learning content type">
+<button class="ccm-tab active" type="button" data-kind="notes">Chapter notes</button>
+<button class="ccm-tab" type="button" data-kind="concepts">Concept explanations</button>
+<button class="ccm-tab" type="button" data-kind="examples">Solved examples</button>
+<button class="ccm-tab" type="button" data-kind="videos">Video lessons</button>
+</div>
+<div class="ccm-columns">
+<section class="ccm-editor">
+<div class="ccm-section-heading"><div><h2 id="ccmFormTitle">Add chapter note</h2><p id="ccmFormHint">Write structured notes for this chapter.</p></div><span id="ccmEditState" class="ccm-edit-state">New record</span></div>
+<form id="ccmForm">
+<label>Title<input id="ccmTitle" class="app-filter" maxlength="220" required placeholder="Enter a clear title"></label>
+<div id="ccmFields"></div>
+<div class="app-grid two">
+<label>Display order<input id="ccmOrder" class="app-filter" type="number" min="0" value="0"></label>
+<label class="ccm-publish-control"><span>Publish immediately</span><input id="ccmPublish" type="checkbox"> <small>Leave off to save as draft.</small></label>
+</div>
+<div class="ccm-actions"><button class="button button-primary" id="ccmSave" type="submit">Save content</button><button class="button button-quiet" id="ccmCancel" type="button" hidden>Cancel edit</button><button class="button button-quiet" id="ccmReset" type="reset">Clear form</button></div>
+<div id="ccmFormStatus" class="app-status" aria-live="polite"></div>
+</form>
+</section>
+<section class="ccm-library">
+<div class="ccm-section-heading"><div><h2>Saved content</h2><p>Manage drafts and published records for the selected chapter.</p></div><button class="button button-quiet" id="ccmRefresh" type="button">Refresh</button></div>
+<div id="ccmRecords" class="ccm-records"><div class="empty-state">Select a chapter to view its content.</div></div>
+</section>
+</div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js"></script><script src="js/supabase-client.js"></script><script src="js/chapter-content-manager.js"></script>
+</body></html>
