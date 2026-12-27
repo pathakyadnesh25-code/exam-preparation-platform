@@ -1,40 +1,38 @@
 # Exam Preparation Platform
 
-An independent online examination-preparation product, separate from EDUVORA.
+Independent JEE Main preparation platform, separate from EDUVORA.
 
-## Current frontend milestone
+## Frontend pages
+- `index.html` — marketing homepage
+- `auth.html` — Supabase email/password sign-in and sign-up
+- `dashboard.html` — authenticated student dashboard
+- `pyqs.html` — searchable published-question browser
+- `formulas.html` — searchable formula library
+- `tests.html` — four test formats
+- `test.html` — timed test attempt interface
 
-The repository currently contains a responsive JEE Main-focused landing experience with:
+## Backend
+- Supabase PostgreSQL schema: `supabase/migrations/001_initial_schema.sql`
+- Supabase Edge Function: `supabase/functions/submit-test/index.ts`
+- Browser configuration: `js/config.js` (publishable key only)
 
-- PYQ library introduction and question-finder UI preview
-- Physics, Chemistry and Mathematics formula-library previews
-- Four mock-test formats: full-length, four-chapter, half-syllabus and chapter-wise
-- Performance-insights concept preview
-- Responsive desktop, tablet and mobile layouts
-- Accessible navigation and interactive frontend previews
+## Setup required
+1. Run the SQL migration in Supabase SQL Editor.
+2. Enable email authentication in Supabase Auth. Configure the production site URL and allowed redirect URLs.
+3. Deploy the Edge Function: `supabase functions deploy submit-test`.
+4. Set Edge Function secrets through the Supabase CLI/dashboard. Never add the service-role key to frontend files or Git.
+5. Verify RLS with a separate test student account before importing content.
+6. Add verified question records and answer keys only after content review.
 
-## Run locally
+## Security design
+- The browser uses only the Supabase publishable key.
+- Correct answer keys live in `question_answer_keys`, with RLS enabled and no client SELECT policy.
+- The `submit-test` Edge Function verifies the student's JWT, grades submissions server-side and updates the attempt using the service role.
+- Students can read only their own profile, attempts, responses and billing records.
+- Payment creation and subscription activation must be implemented through a server-side payment-verification function before accepting real money.
 
-This is a static frontend at this stage. Open `index.html` in a browser, or use a local static server such as VS Code Live Server.
+## Current status and limitations
+The repository contains the first connected frontend and a backend schema/function scaffold. The SQL migration and Edge Function must still be deployed in the Supabase project and tested end-to-end. The question bank, formulas and test configurations are intentionally not populated yet. Rank/percentile predictions, time-per-question capture, robust autosave/resume, admin/content-manager tools, payment verification, email flows and production monitoring remain separate implementation and QA tasks.
 
-## Important implementation status
-
-- No Supabase connection is configured yet.
-- No real student authentication, payment processing, question bank or test submission is active.
-- Illustrative charts and interface elements are clearly labelled as previews, not real student results.
-- The official JEE Main exam pattern must be checked against the applicable NTA information bulletin before the live test engine is implemented.
-
-## Planned next milestones
-
-1. Finalise the business brand and visual identity.
-2. Complete and test all frontend pages and responsive states.
-3. Design the Supabase PostgreSQL schema, authentication and Row Level Security.
-4. Connect verified PYQs, formula content and test configurations.
-5. Implement the timed test engine, scoring, analytics and recommendations.
-6. Integrate payments only after secure server-side verification is ready.
-
-## Technology direction
-
-- HTML, CSS and vanilla JavaScript for the initial frontend
-- Supabase (PostgreSQL, Auth and Edge Functions) for the backend phase
-- GitHub for source control and collaboration
+## Local preview
+Open `index.html` with a local static server (for example, VS Code Live Server). Supabase Auth redirects must be configured for the local URL.
