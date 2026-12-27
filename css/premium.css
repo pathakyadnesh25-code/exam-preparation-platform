@@ -109,3 +109,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 @media(max-width:360px){.app-grid,.app-grid.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Consistent navigation for chapter-specific learning pages */
+.resource-back{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:0 0 18px;
+  padding:8px 12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  color:var(--muted);
+  font-size:12px;
+  text-decoration:none;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;
+}
+.resource-back:hover{
+  color:var(--text);
+  border-color:var(--purple);
+  background:rgba(160,125,255,.08);
+}
