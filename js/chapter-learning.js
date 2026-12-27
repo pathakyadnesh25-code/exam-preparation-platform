@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const params=new URLSearchParams(location.search),chapterId=params.get("chapter"),examSlug=params.get("exam")||"jee-main",subjectName=params.get("subject")||"",resource=document.querySelector("[data-resource]")?.dataset.resource;
+const params=new URLSearchParams(location.search),chapterId=params.get("chapter"),examSlug=params.get("exam")||"jee-main",subjectId=params.get("subject")||"",subjectName=params.get("subjectName")||"",resource=document.querySelector("[data-resource]")?.dataset.resource;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const config={
  notes:{table:"chapter_notes",title:"Chapter Notes",eyebrow:"05 · STUDY NOTES",empty:"No published notes are available for this chapter yet.",intro:"Read structured chapter notes and use them for focused revision.",fields:"id,title,content_text,display_order"},
@@ -9,7 +9,7 @@ const config={
 };
 const cfg=config[resource],heading=document.querySelector("#resourceTitle"),sub=document.querySelector("#resourceIntro"),eyebrow=document.querySelector("#resourceEyebrow"),list=document.querySelector("#resourceList"),status=document.querySelector("#resourceStatus"),back=document.querySelector("#resourceBack");
 if(!cfg||!chapterId){if(heading)heading.textContent="Chapter resource unavailable";if(status)status.textContent="Open this page from a selected chapter so its content can be loaded.";if(list)list.innerHTML='<div class="empty-state">A chapter selection is required.</div>';return;}
-heading.textContent=cfg.title;eyebrow.textContent=cfg.eyebrow;sub.textContent=cfg.intro;back.href="chapter.html?exam="+encodeURIComponent(examSlug)+"&subject="+encodeURIComponent(subjectName)+"&chapter="+encodeURIComponent(chapterId);
+heading.textContent=cfg.title;eyebrow.textContent=cfg.eyebrow;sub.textContent=cfg.intro;back.href="chapter.html?exam="+encodeURIComponent(examSlug)+"&subject="+encodeURIComponent(subjectId)+"&chapter="+encodeURIComponent(chapterId);
 const formatDuration=n=>{const s=Number(n);if(!Number.isFinite(s)||s<=0)return"";return Math.floor(s/60)+" min"+(s%60?" "+s%60+" sec":"");};
 function videoLink(raw){try{const u=new URL(raw);if(!["https:","http:"].includes(u.protocol))return null;return u.href;}catch{return null;}}
 function render(row){
