@@ -247,3 +247,14 @@ insert into public.subjects(exam_id,name,slug,display_order)
 select e.id,v.name,v.slug,v.ord from public.exams e cross join (values
  ('Physics','physics',1),('Chemistry','chemistry',2),('Mathematics','mathematics',3)
 ) v(name,slug,ord) where e.slug='jee-main' on conflict(exam_id,slug) do nothing;
+
+-- API grants are paired with the RLS policies above; grants alone do not bypass RLS.
+grant usage on schema public to anon, authenticated;
+grant select on public.exams, public.subjects, public.chapters, public.questions to anon, authenticated;
+grant select on public.formulas to anon, authenticated;
+grant select on public.question_solutions to authenticated;
+grant select on public.mock_tests, public.mock_test_questions to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert on public.test_attempts to authenticated;
+grant select on public.student_responses, public.subscriptions, public.payments to authenticated;
+-- No anon/authenticated grants on question_answer_keys. Service role is used only by Edge Functions.
