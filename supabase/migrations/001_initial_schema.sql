@@ -242,7 +242,53 @@ create policy "payments_read_own" on public.payments for select to authenticated
 
 -- Intentionally no client policies for question_answer_keys, payment writes, subscription writes,
 -- test_attempt updates, or student_response writes. Privileged Edge Functions handle those.
-insert into public.exams(slug,name) values ('jee-main','JEE Main Paper 1') on conflict(slug) do nothing;
+
+-- Multi-examination catalogue shown in the Exams directory.
+alter table public.exams add column if not exists category text not null default 'Other';
+insert into public.exams(slug,name,category) values
+('jee-main','JEE Main','Joint Entrance Examination'),
+('jee-advanced','JEE Advanced','Joint Entrance Examination'),
+('mht-cet','MHT CET','Joint Entrance Examination'),
+('bitsat','BITSAT','Joint Entrance Examination'),
+('comedk','COMEDK','Joint Entrance Examination'),
+('wb-jee','WB JEE','Joint Entrance Examination'),
+('kcet','KCET','Joint Entrance Examination'),
+('viteee','VITEEE','Joint Entrance Examination'),
+('ap-eapcet','AP EAPCET','Joint Entrance Examination'),
+('ts-eamcet','TS EAMCET','Joint Entrance Examination'),
+('iat-iiser','IAT (IISER)','Joint Entrance Examination'),
+('nest-niser','NEST (NISER)','Joint Entrance Examination'),
+('kvpy-sa','KVPY SA','Joint Entrance Examination'),
+('kvpy-sb-sx','KVPY SB/SX','Joint Entrance Examination'),
+('met-manipal','MET (Manipal)','Joint Entrance Examination'),
+('neet','NEET','Medical'),
+('mht-cet-biology','MHT CET (Biology)','Medical'),
+('aiims','AIIMS','Medical'),
+('jipmer','JIPMER','Medical'),
+('gate-cse','GATE CSE','Graduate Aptitude Test in Engineering'),
+('gate-ece','GATE ECE','Graduate Aptitude Test in Engineering'),
+('gate-ee','GATE EE','Graduate Aptitude Test in Engineering'),
+('gate-me','GATE ME','Graduate Aptitude Test in Engineering'),
+('gate-ce','GATE CE','Graduate Aptitude Test in Engineering'),
+('gate-pi','GATE PI','Graduate Aptitude Test in Engineering'),
+('gate-in','GATE IN','Graduate Aptitude Test in Engineering'),
+('gate-ds-ai','GATE Data Science and Artificial Intelligence','Graduate Aptitude Test in Engineering'),
+('upsc-civil-service','UPSC Civil Service','Civil Services'),
+('nda','NDA','Defence'),
+('indian-army-agniveer-gd','Indian Army Agniveer GD','Defence'),
+('ssc-cgl-tier-1','SSC CGL Tier I','Staff Selection Commission'),
+('ssc-chsl-tier-1','SSC CHSL Tier I','Staff Selection Commission'),
+('ssc-gd-constable','SSC GD Constable','Staff Selection Commission'),
+('cbse-class-12','Class 12','CBSE'),
+('rrb-ntpc','RRB NTPC','Railways'),
+('rrb-ntpc-undergraduate','RRB NTPC Undergraduate','Railways'),
+('ctet-paper-2','CTET Paper 2','Teaching'),
+('ctet-paper-1','CTET Paper 1','Teaching'),
+('ibps-rrb-clerk','IBPS RRB Clerk','Banking'),
+('cuet-ug','CUET UG','Common University Entrance Test')
+on conflict (slug) do update set name=excluded.name, category=excluded.category, is_active=true;
+
+-- Ensure the default JEE Main subjects are present for the main exam.
 insert into public.subjects(exam_id,name,slug,display_order)
 select e.id,v.name,v.slug,v.ord from public.exams e cross join (values
  ('Physics','physics',1),('Chemistry','chemistry',2),('Mathematics','mathematics',3)
