@@ -1,1 +1,53 @@
-.subject-card,.chapter-resource-grid>a{color:var(--text);text-decoration:none;transition:transform .2s,border-color .2s}.subject-card:hover,.chapter-resource-grid>a:hover{transform:translateY(-3px);border-color:rgba(164,141,255,.65)}.subject-card h2{margin:14px 0 5px}.subject-card-meta{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:11px;color:#cbbfff}.recent-note{display:block;margin-top:12px;color:var(--muted);font-size:11px}.progress-track{height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:12px}.progress-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#9d82ff,#6bcdf5)}.progress-track.large{height:12px}.chapter-progress-row{text-decoration:none;color:var(--text)}.chapter-row-main{flex:1;min-width:0}.chapter-row-main small{display:block;color:var(--muted);margin-top:5px;text-transform:capitalize}.chapter-open{font-size:11px;color:#cbbfff;white-space:nowrap}.chapter-actions{display:flex;gap:10px;flex-wrap:wrap}.chapter-resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.chapter-resource-grid h2{margin:14px 0 6px}.chapter-resource-grid b{font-size:12px;color:#cbbfff}.app-stat strong{font-size:27px}.app-top{margin-bottom:10px}@media(max-width:650px){.chapter-resource-grid{grid-template-columns:1fr}.chapter-actions .button{width:100%}.chapter-progress-row{align-items:flex-start}.chapter-open{white-space:normal}}
+/* Compact, readable subject and chapter pages */
+.app-shell{width:min(1080px,calc(100% - 32px));padding:28px 0 56px}
+.app-title{font-size:clamp(25px,3.4vw,38px);line-height:1.18;letter-spacing:-1.1px;margin:7px 0 10px}
+.app-subtitle{font-size:13px;line-height:1.65}
+.app-panel{padding:17px;border-radius:12px}
+.app-grid{gap:12px}
+.app-stat strong{font-size:24px}
+#subjectSummary,#subjectStats,#chapterStats{margin:16px 0!important}
+#subjectCards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.subject-card{display:block;min-width:0;padding:17px}
+.subject-card h2{font-size:19px;line-height:1.3;margin:10px 0 4px}
+.subject-card .app-subtitle{font-size:12px}
+.subject-card-meta{font-size:11px;flex-wrap:wrap}
+.recent-note{font-size:11px;line-height:1.5}
+#chapterList,#recentChapters{gap:8px;margin-top:12px}
+.chapter-progress-row{display:flex;align-items:center;gap:14px;padding:12px 14px;min-width:0}
+.chapter-row-main{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.chapter-row-main b{display:block;font-size:14px;line-height:1.45;font-weight:650;white-space:normal;overflow-wrap:anywhere;color:var(--text)}
+.chapter-row-main small{font-size:11px;line-height:1.5}
+.chapter-open{flex:0 0 auto;font-size:11px}
+.progress-track{height:6px;margin-top:8px}
+.progress-track.large{height:9px}
+.chapter-resource-grid{gap:12px;margin-top:14px}
+.chapter-resource-grid>a{padding:17px;min-width:0}
+.chapter-resource-grid h2{font-size:17px;line-height:1.35;margin:10px 0 5px}
+.chapter-resource-grid .app-subtitle{font-size:12px}
+.chapter-actions{gap:8px}
+.chapter-actions .button{padding:10px 14px;font-size:11px}
+.empty-state{padding:20px;font-size:13px;line-height:1.6}
+@media(max-width:900px){
+  #subjectCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #subjectSummary,#subjectStats,#chapterStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .app-shell{width:calc(100% - 26px);padding:20px 0 42px}
+  .app-title{font-size:25px;letter-spacing:-.7px}
+  .app-subtitle{font-size:12px}
+  .app-panel{padding:14px}
+  #subjectCards{grid-template-columns:1fr}
+  #subjectSummary,#subjectStats,#chapterStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .app-stat strong{font-size:21px}
+  .app-stat span,.field-label{font-size:9px}
+  .subject-card{padding:15px}
+  .chapter-progress-row{align-items:flex-start;gap:8px;padding:11px}
+  .chapter-row-main b{font-size:13px}
+  .chapter-open{font-size:10px;max-width:78px;text-align:right;white-space:normal}
+  .chapter-resource-grid{grid-template-columns:1fr}
+  .chapter-actions .button{width:100%}
+}
+@media(max-width:360px){
+  #subjectSummary,#subjectStats,#chapterStats{grid-template-columns:1fr}
+  .chapter-open{max-width:64px}
+}
